@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOUSES_SERVICE_URL=http://houses-service:3001
+      - USERS_SERVICE_URL=http://users-service:3002
+      - RENTALS_SERVICE_URL=http://rentals-service:3003
+    depends_on:
+      - houses-service
+      - users-service
+      - rentals-service
+    networks:
+      - rentfrage-network
+
+  houses-service:
+    build: ./services/houses
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+    networks:
+      - rentfrage-network
+
+  users-service:
+    build: ./services/users
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+    networks:
+      - rentfrage-network
+
+  rentals-service:
+    build: ./services/rentals
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+    networks:
+      - rentfrage-network
+
+networks:
+  rentfrage-network:
+    driver: bridge
